@@ -1,4 +1,15 @@
-from calculator import Calculator
+from calculator import Calculator, DivisionByZeroError, NegativeNumberError
+
 calc = Calculator()
-print(calc.add(2, 3))       # 5
-print(calc.subtract(10, 4)) # 6
+
+try:
+    result = calc.divide(10, 0)
+    print(result)
+except DivisionByZeroError:
+    print("Error: cannot divide by zero")
+
+try:
+    result = calc.sqrt(-50)
+    print(result)
+except NegativeNumberError:
+    print("Error: cannot square root negative integers")
